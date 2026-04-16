@@ -15,6 +15,8 @@ _prompt_init_ghq_root() {
 }
 precmd_functions+=(_prompt_init_ghq_root)
 
+RPROMPT='%F{242}%~%f'
+
 prompt_lime_render() {
   local repo_name="${vcs_info_msg_1_#x}"
   if [[ -n "$_prompt_ghq_root" && "$PWD" == "${_prompt_ghq_root}"/* && -n "$repo_name" ]]; then
