@@ -39,3 +39,14 @@ prompt_lime_render() {
   prompt_lime_git
   echo -n "${prompt_lime_rendered_symbol}"
 }
+
+# Set the terminal tab title to the ghq repository name (falls back to the directory name)
+_prompt_set_tab_title() {
+  local title="${PWD:t}"
+  if [[ -n "$_prompt_ghq_root" && "$PWD" == "${_prompt_ghq_root}"/* ]]; then
+    local parts=("${(@s:/:)${PWD#${_prompt_ghq_root}/}}")
+    (( ${#parts} >= 3 )) && title="${parts[3]}"
+  fi
+  printf '\e]1;%s\a' "$title"
+}
+precmd_functions+=(_prompt_set_tab_title)
