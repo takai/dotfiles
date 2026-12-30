@@ -22,30 +22,16 @@
   ff = only
 [commit]
   template = ~/.gitmessage
-{{- if (index .git "signingkey") }}
-  gpgsign = true
-{{- end }}
 [fetch]
   prune = true
 [rebase]
   autosquash = true
-[include]
-  path = ~/.gitconfig.local
 [diff]
   compactionHeuristic = true
 [init]
   defaultBranch = main
-[user]
-  name = {{ .git.name }}
-  email = {{ .git.email }}
-{{- if (index .git "signingkey") }}
-  signingkey = {{ .git.signingkey }}
-{{- end }}
-{{- if eq (index .git "format") "ssh" }}
-[gpg]
-  format = ssh
-[gpg "ssh"]
-  allowedSignersFile = ~/.config/git/allowed_signers
-{{- end }}
 [ghq]
   root = ~/src
+# Machine-specific settings (identity, signing). Keep last so they take precedence.
+[include]
+  path = ~/.gitconfig.local

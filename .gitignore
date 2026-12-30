@@ -1,2 +1,5 @@
 tmp/*
 tmp/!.keep
+
+# Machine-specific mise configuration
+*.local.toml

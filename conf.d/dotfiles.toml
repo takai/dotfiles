@@ -1,0 +1,16 @@
+# Sources are relative to this file's directory.
+#
+# Applications keep their own files in ~/.emacs.d, ~/.config/git-ai-commit, and
+# ~/.config/zsh, so link individual files rather than whole directories.
+
+[dotfiles]
+"~/.zshrc" = { source = "../home/.zshrc", mode = "symlink" }
+"~/.gitconfig" = { source = "../home/.gitconfig", mode = "symlink" }
+"~/.gitignore" = { source = "../home/.gitignore", mode = "symlink" }
+
+"~/.emacs.d" = { permissions = "0700" }
+"~/.emacs.d/init.el" = { source = "../home/.emacs.d/init.el", mode = "symlink" }
+
+"~/.config/git-ai-commit/config.toml" = { source = "../home/.config/git-ai-commit/config.toml", mode = "symlink" }
+"~/.config/sheldon/plugins.toml" = { source = "../home/.config/sheldon/plugins.toml", mode = "symlink" }
+"~/.config/zsh" = { source = "../home/.config/zsh", mode = "symlink-each" }
