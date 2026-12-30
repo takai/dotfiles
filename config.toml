@@ -1,0 +1,13 @@
+# Global mise configuration, cloned to ~/.config/mise by
+# `mise bootstrap --adopt takai/dotfiles`. See README.md.
+#
+# Machine-local overrides belong in config.local.toml, which is not committed.
+
+[settings]
+idiomatic_version_file_enable_tools = ["ruby"]
+
+# Make commands such as `mise use -g` write to the matching file in conf.d/.
+[settings.write_targets]
+tools = "{{ config_source | dirname }}/conf.d/tools.toml"
+packages = "{{ config_source | dirname }}/conf.d/packages.toml"
+dotfiles = "{{ config_source | dirname }}/conf.d/dotfiles.toml"

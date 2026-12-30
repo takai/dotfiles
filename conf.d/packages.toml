@@ -1,0 +1,30 @@
+# System packages only. Command-line tools belong in tools.toml.
+# Entries for a package manager the machine does not have are skipped.
+
+[bootstrap.packages]
+# Shell and base commands (macOS ships these or gets them from the
+# Xcode Command Line Tools)
+"apt:ca-certificates" = "latest"
+"apt:curl" = "latest"
+"apt:git" = "latest"
+"apt:vim" = "latest"       # $EDITOR
+"apt:xdg-utils" = "latest" # xdg-open, used by the plans function
+"apt:zsh" = "latest"
+
+# Build dependencies for Ruby and native gems
+"apt:build-essential" = "latest"
+"apt:libffi-dev" = "latest"
+"apt:libgmp-dev" = "latest"
+"apt:libreadline-dev" = "latest"
+"apt:libssl-dev" = "latest"
+"apt:libyaml-dev" = "latest"
+"apt:zlib1g-dev" = "latest"
+
+# mise can also install Homebrew formulae on Linux, so limit these to macOS.
+"brew:gmp" = { os = "macos" }
+"brew:libyaml" = { os = "macos" }
+"brew:openssl@3" = { os = "macos" }
+"brew:readline" = { os = "macos" }
+
+# The prebuilt sheldon binary for macOS links against this.
+"brew:openssl@4" = { os = "macos" }

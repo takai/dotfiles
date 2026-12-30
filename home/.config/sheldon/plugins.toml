@@ -52,7 +52,3 @@ use = ["*.zsh"]
 [plugins.site-functions]
 local = "~/.config/zsh/functions"
 use = ["*.zsh"]
-
-[plugins.mise]
-inline = 'eval "$(mise activate zsh)"'
-
