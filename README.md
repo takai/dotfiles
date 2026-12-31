@@ -21,11 +21,6 @@ home/                the dotfiles, laid out as in $HOME
 - **Debian-based Linux**: `sudo`, `curl`, `ca-certificates`, and `git`.
 - **mise**: `curl https://mise.run | sh` installs it to `~/.local/bin`. Use a
   current release; this setup was tested with 2026.12.22.
-- **GitHub access**: `yt-transcript` is in a private repository, so Git needs
-  credentials for it (for example `gh auth login && gh auth setup-git`).
-  Without them that tool fails and bootstrap exits with an error. To leave it
-  out, prefix the command with
-  `MISE_DISABLE_TOOLS=go:github.com/takai/yt-transcript/cmd/yt-transcript`.
 
 ## Set up a new machine
 
@@ -115,6 +110,7 @@ push from there.
 ```sh
 mise use -g ripgrep            # add to conf.d/tools.toml and install
 mise upgrade                   # upgrade within the declared versions
+mise upgrade --bump            # move to the latest versions and update the file
 ```
 
 `mise registry` lists the available names. Install a tool either here or as a
